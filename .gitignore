@@ -2,9 +2,9 @@
 .DS_Store
 
 # Backend
-backend/venv/
-backend/__pycache__/
-__pycache__/
+backend/venv
+backend/__pycache__
+__pycache__
 *.pyc
 *.pyo
 *.pyd
