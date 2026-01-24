@@ -41,15 +41,15 @@ onMounted(fetchTickets)
 
 <template>
 <div class="min-h-screen bg-gray-100">
-    <nav class="bg-amazon-light text-white shadow">
+    <nav class="bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
-                    <h1 class="text-xl font-bold">ResolveCore Executive</h1>
+                    <h1 class="text-xl font-bold text-gray-900">ResolveCore Executive</h1>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <span class="text-sm text-gray-300">Logged in as Executive</span>
-                    <button @click="logout" class="text-sm hover:text-amazon-orange">Logout</button>
+                    <span class="text-sm text-gray-500">Logged in as Executive</span>
+                    <button @click="logout" class="text-sm hover:text-amber-600">Logout</button>
                 </div>
             </div>
         </div>
@@ -62,9 +62,9 @@ onMounted(fetchTickets)
             <form @submit.prevent="raiseTicket" class="space-y-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Question</label>
-                    <textarea v-model="newQuestion" rows="3" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-amazon-orange focus:border-amazon-orange sm:text-sm border p-2" placeholder="What is the process for..."></textarea>
+                    <textarea v-model="newQuestion" rows="3" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-amber-500 focus:border-amber-500 sm:text-sm border p-2" placeholder="What is the process for..."></textarea>
                 </div>
-                <button type="submit" class="bg-amazon-orange text-white px-6 py-2 rounded-md hover:bg-yellow-500 transition font-medium shadow-sm">
+                <button type="submit" class="bg-amber-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition font-medium shadow-sm">
                     Raise Ticket
                 </button>
             </form>
@@ -80,7 +80,7 @@ onMounted(fetchTickets)
                 <ul class="divide-y divide-gray-200">
                     <li v-for="ticket in tickets" :key="ticket.id" class="px-4 py-4 sm:px-6 hover:bg-gray-50">
                         <div class="flex items-center justify-between">
-                            <p class="text-sm font-medium text-amazon-light truncate w-3/4">{{ ticket.question }}</p>
+                            <p class="text-sm font-medium text-slate-800 truncate w-3/4">{{ ticket.question }}</p>
                             <div class="ml-2 flex-shrink-0 flex">
                                 <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full" 
                                 :class="{

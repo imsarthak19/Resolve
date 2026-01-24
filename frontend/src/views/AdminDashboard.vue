@@ -39,14 +39,14 @@ onMounted(fetchTickets)
 
 <template>
 <div class="min-h-screen bg-gray-100">
-    <nav class="bg-amazon-light text-white shadow">
+    <nav class="bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
-                    <h1 class="text-xl font-bold">ResolveCore Admin</h1>
+                    <h1 class="text-xl font-bold text-gray-900">ResolveCore Admin</h1>
                 </div>
                 <div class="flex items-center">
-                    <button @click="logout" class="text-sm hover:text-amazon-orange">Logout</button>
+                    <button @click="logout" class="text-sm text-gray-500 hover:text-gray-900">Logout</button>
                 </div>
             </div>
         </div>
@@ -59,22 +59,22 @@ onMounted(fetchTickets)
             <form @submit.prevent="createUser" class="grid grid-cols-1 gap-y-6 sm:grid-cols-4 sm:gap-x-4 items-end">
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Email</label>
-                    <input v-model="newUser.email" type="email" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-amazon-orange focus:border-amazon-orange sm:text-sm border p-2">
+                    <input v-model="newUser.email" type="email" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-amber-500 focus:border-amber-500 sm:text-sm border p-2">
                 </div>
                 <div>
                    <label class="block text-sm font-medium text-gray-700">Password</label>
-                   <input v-model="newUser.password" type="password" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-amazon-orange focus:border-amazon-orange sm:text-sm border p-2">
+                   <input v-model="newUser.password" type="password" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-amber-500 focus:border-amber-500 sm:text-sm border p-2">
                 </div>
                 <div>
                    <label class="block text-sm font-medium text-gray-700">Role</label>
-                   <select v-model="newUser.role" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-amazon-orange focus:border-amazon-orange sm:text-sm border p-2">
+                   <select v-model="newUser.role" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-amber-500 focus:border-amber-500 sm:text-sm border p-2">
                        <option>Admin</option>
                        <option>Executive</option>
                        <option>Manager1</option>
                        <option>Manager2</option>
                    </select>
                 </div>
-                <button type="submit" class="bg-amazon-light text-white px-4 py-2 rounded-md hover:bg-amazon-dark transition">Create</button>
+                <button type="submit" class="bg-slate-800 text-white px-4 py-2 rounded-md hover:bg-slate-900 transition">Create</button>
             </form>
              <p v-if="message" class="mt-2 text-sm text-green-600">{{ message }}</p>
         </div>

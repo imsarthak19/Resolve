@@ -36,15 +36,15 @@ onMounted(fetchTickets)
 
 <template>
 <div class="min-h-screen bg-gray-100">
-    <nav class="bg-amazon-light text-white shadow">
+    <nav class="bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
-                    <h1 class="text-xl font-bold">ResolveCore Reviewer</h1>
+                    <h1 class="text-xl font-bold text-gray-900">ResolveCore Reviewer</h1>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <span class="text-sm text-gray-300">Manager (Reviewer)</span>
-                    <button @click="logout" class="text-sm hover:text-amazon-orange">Logout</button>
+                    <span class="text-sm text-gray-500">Manager (Reviewer)</span>
+                    <button @click="logout" class="text-sm hover:text-amber-600">Logout</button>
                 </div>
             </div>
         </div>

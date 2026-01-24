@@ -50,15 +50,15 @@ onMounted(fetchTickets)
 
 <template>
 <div class="min-h-screen bg-gray-100">
-    <nav class="bg-amazon-light text-white shadow">
+    <nav class="bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
-                    <h1 class="text-xl font-bold">ResolveCore Responder</h1>
+                    <h1 class="text-xl font-bold text-gray-900">ResolveCore Responder</h1>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <span class="text-sm text-gray-300">Manager (Responder)</span>
-                    <button @click="logout" class="text-sm hover:text-amazon-orange">Logout</button>
+                    <span class="text-sm text-gray-500">Manager (Responder)</span>
+                    <button @click="logout" class="text-sm text-gray-500 hover:text-amber-600">Logout</button>
                 </div>
             </div>
         </div>
@@ -92,15 +92,15 @@ onMounted(fetchTickets)
                             
                             <!-- Answer Section -->
                             <div v-if="activeTicketId === ticket.id" class="mt-2">
-                                <textarea v-model="answerText" rows="4" class="w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-amazon-orange focus:border-amazon-orange sm:text-sm" placeholder="Type your answer here..."></textarea>
+                                <textarea v-model="answerText" rows="4" class="w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-amber-500 focus:border-amber-500 sm:text-sm" placeholder="Type your answer here..."></textarea>
                                 <div class="mt-2 flex space-x-2">
-                                    <button @click="submitAnswer(ticket.id)" class="bg-amazon-orange text-white px-3 py-1 rounded text-sm hover:bg-yellow-500">Submit</button>
+                                    <button @click="submitAnswer(ticket.id)" class="bg-amber-500 text-white px-3 py-1 rounded text-sm hover:bg-amber-600">Submit</button>
                                     <button @click="cancelAnswer" class="bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm hover:bg-gray-300">Cancel</button>
                                 </div>
                             </div>
                             <div v-else class="mt-2">
                                 <p v-if="ticket.answer" class="text-sm text-gray-600 mb-2"><strong>Current Answer:</strong> {{ ticket.answer }}</p>
-                                <button @click="openAnswerBox(ticket.id, ticket.answer)" class="text-amazon-light hover:text-amazon-orange text-sm font-medium">
+                                <button @click="openAnswerBox(ticket.id, ticket.answer)" class="text-slate-800 hover:text-amber-600 text-sm font-medium">
                                     {{ ticket.answer ? 'Edit Answer' : 'Write Answer' }}
                                 </button>
                             </div>
