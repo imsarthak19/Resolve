@@ -64,7 +64,8 @@ onMounted(fetchTickets)
                 <div class="flex items-center">
                     <h1 class="text-xl font-bold text-gray-900">ResolveCore Admin</h1>
                 </div>
-                <div class="flex items-center">
+                <div class="flex items-center space-x-4">
+                     <span class="text-sm text-gray-500">Admin: {{ auth.user?.email }}</span>
                     <button @click="logout" class="text-sm text-gray-500 hover:text-gray-900">Logout</button>
                 </div>
             </div>

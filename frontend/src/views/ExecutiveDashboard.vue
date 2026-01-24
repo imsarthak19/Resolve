@@ -66,7 +66,7 @@ onMounted(fetchTickets)
                     <h1 class="text-xl font-bold text-gray-900">ResolveCore Executive</h1>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <span class="text-sm text-gray-500">Logged in as Executive</span>
+                    <span class="text-sm text-gray-500">Executive: {{ auth.user?.email }}</span>
                     <button @click="logout" class="text-sm hover:text-amber-600">Logout</button>
                 </div>
             </div>

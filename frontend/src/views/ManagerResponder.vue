@@ -5,6 +5,7 @@ import { useAuthStore } from '../stores/auth'
 import { useRouter } from 'vue-router'
 
 const tickets = ref([])
+const filterStatus = ref('All')
 const auth = useAuthStore()
 const router = useRouter()
 const activeTicketId = ref(null)
@@ -40,9 +41,28 @@ const submitAnswer = async (id) => {
     }
 }
 
+
+
 const logout = () => {
     auth.logout()
     router.push('/login')
+}
+
+import { computed } from 'vue'
+
+const filteredTickets = computed(() => {
+    if (filterStatus.value === 'All') return tickets.value
+    if (filterStatus.value === 'Pending') return tickets.value.filter(t => t.status === 'Open' || t.status === 'Needs Revision')
+    if (filterStatus.value === 'Answered') return tickets.value.filter(t => t.status === 'Answered' || t.status === 'Resolved')
+    return tickets.value
+})
+
+const formatDate = (dateString) => {
+    if (!dateString) return '-'
+    return new Date(dateString).toLocaleString('en-IN', { 
+        year: 'numeric', month: 'short', day: 'numeric', 
+        hour: '2-digit', minute: '2-digit' 
+    })
 }
 
 onMounted(fetchTickets)
@@ -57,7 +77,7 @@ onMounted(fetchTickets)
                     <h1 class="text-xl font-bold text-gray-900">ResolveCore Responder</h1>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <span class="text-sm text-gray-500">Manager (Responder)</span>
+                    <span class="text-sm text-gray-500">Manager: {{ auth.user?.email }}</span>
                     <button @click="logout" class="text-sm text-gray-500 hover:text-amber-600">Logout</button>
                 </div>
             </div>
@@ -66,13 +86,20 @@ onMounted(fetchTickets)
 
     <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-            <div class="px-4 py-5 sm:px-6">
-                <h3 class="text-lg leading-6 font-medium text-gray-900">Pending Questions</h3>
-                <p class="mt-1 max-w-2xl text-sm text-gray-500">Tickets awaiting your answer.</p>
+            <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Ticket Activity</h3>
+                <div class="flex items-center space-x-2">
+                    <label class="text-sm font-medium text-gray-700">Filter:</label>
+                    <select v-model="filterStatus" class="rounded-md border-gray-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 sm:text-sm border p-1">
+                        <option>All</option>
+                        <option>Pending</option>
+                        <option>Answered</option>
+                    </select>
+                </div>
             </div>
             <div class="border-t border-gray-200">
                 <ul class="divide-y divide-gray-200">
-                    <li v-for="ticket in tickets" :key="ticket.id" class="px-4 py-4 sm:px-6">
+                    <li v-for="ticket in filteredTickets" :key="ticket.id" class="px-4 py-4 sm:px-6 hover:bg-gray-50">
                         <div class="flex flex-col space-y-3">
                             <div class="flex justify-between">
                                 <p class="text-sm font-semibold text-gray-900">Q: {{ ticket.question }}</p>
@@ -103,6 +130,17 @@ onMounted(fetchTickets)
                                 <button @click="openAnswerBox(ticket.id, ticket.answer)" class="text-slate-800 hover:text-amber-600 text-sm font-medium">
                                     {{ ticket.answer ? 'Edit Answer' : 'Write Answer' }}
                                 </button>
+                            </div>
+                            
+                            <div class="mt-2 sm:flex sm:justify-between items-end border-t border-gray-100 pt-2">
+                                <div class="flex flex-col text-xs text-gray-400">
+                                     <p>Raised: {{ formatDate(ticket.created_at) }}</p>
+                                     <p v-if="ticket.manager1">Answered By: Me</p>
+                                </div>
+                                <div class="flex flex-col items-end text-xs text-gray-400">
+                                    <p v-if="ticket.updated_at !== ticket.created_at">Updated: {{ formatDate(ticket.updated_at) }}</p>
+                                    <p v-if="ticket.manager2">Reviewed By: {{ ticket.manager2?.email }}</p>
+                                </div>
                             </div>
                         </div>
                     </li>
