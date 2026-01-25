@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import axios from 'axios'
+import client from '../api/client'
 import { useAuthStore } from '../stores/auth'
 import { useRouter } from 'vue-router'
 
@@ -11,7 +11,7 @@ const router = useRouter()
 
 const fetchTickets = async () => {
     try {
-        const response = await axios.get('http://localhost:5000/tickets')
+        const response = await client.get('/tickets')
         tickets.value = response.data
     } catch (e) {
         console.error(e)
@@ -20,7 +20,7 @@ const fetchTickets = async () => {
 
 const reviewTicket = async (id, status) => {
     try {
-        await axios.put(`http://localhost:5000/tickets/${id}/review`, { review_status: status })
+        await client.put(`/tickets/${id}/review`, { review_status: status })
         fetchTickets()
     } catch (e) {
         alert('Failed to submit review')

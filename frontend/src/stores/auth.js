@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import axios from 'axios'
+import client from '../api/client'
 
 export const useAuthStore = defineStore('auth', {
     state: () => ({
@@ -9,7 +9,7 @@ export const useAuthStore = defineStore('auth', {
     actions: {
         async login(email, password) {
             try {
-                const response = await axios.post('http://localhost:5000/auth/login', {
+                const response = await client.post('/auth/login', {
                     email,
                     password
                 })
@@ -17,8 +17,6 @@ export const useAuthStore = defineStore('auth', {
                 this.user = response.data.user
                 localStorage.setItem('token', this.token)
                 localStorage.setItem('user', JSON.stringify(this.user))
-
-                axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`
                 return true
             } catch (error) {
                 console.error('Login failed:', error)
@@ -30,7 +28,6 @@ export const useAuthStore = defineStore('auth', {
             this.user = null
             localStorage.removeItem('token')
             localStorage.removeItem('user')
-            delete axios.defaults.headers.common['Authorization']
         }
     },
     getters: {

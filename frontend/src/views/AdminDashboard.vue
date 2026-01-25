@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import axios from 'axios'
+import client from '../api/client'
 import { useAuthStore } from '../stores/auth'
 import { useRouter } from 'vue-router'
 
@@ -13,7 +13,7 @@ const message = ref('')
 
 const fetchTickets = async () => {
     try {
-        const response = await axios.get('http://localhost:5000/tickets')
+        const response = await client.get('/tickets')
         tickets.value = response.data
     } catch (e) {
         console.error(e)
@@ -22,7 +22,7 @@ const fetchTickets = async () => {
 
 const createUser = async () => {
     try {
-        await axios.post('http://localhost:5000/admin/users', newUser.value)
+        await client.post('/admin/users', newUser.value)
         message.value = 'User created successfully'
         newUser.value = { email: '', password: '', role: 'Executive' }
     } catch (e) {
